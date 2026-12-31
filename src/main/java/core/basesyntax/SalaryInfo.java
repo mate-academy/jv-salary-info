@@ -4,12 +4,18 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
 public class SalaryInfo {
+
+    private static final DateTimeFormatter DATE_FORMATTER
+            = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+    private static final int DATE_INDEX = 0;
+    private static final int NAME_INDEX = 1;
+    private static final int HOURS_INDEX = 2;
+    private static final int RATE_INDEX = 3;
+
     public String getSalaryInfo(String[] names, String[] data, String dateFrom, String dateTo) {
 
-        DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
-
-        LocalDate from = LocalDate.parse(dateFrom, dateTimeFormatter);
-        LocalDate to = LocalDate.parse(dateTo, dateTimeFormatter);
+        LocalDate from = LocalDate.parse(dateFrom, DATE_FORMATTER);
+        LocalDate to = LocalDate.parse(dateTo, DATE_FORMATTER);
 
         StringBuilder stringBuilder = new StringBuilder();
 
@@ -24,10 +30,10 @@ public class SalaryInfo {
 
                 String[] parts = memory.split(" ");
 
-                LocalDate date = LocalDate.parse(parts[0], dateTimeFormatter);
-                String employee = parts[1];
-                int hours = Integer.parseInt(parts[2]);
-                int rate = Integer.parseInt(parts[3]);
+                LocalDate date = LocalDate.parse(parts[DATE_INDEX], DATE_FORMATTER);
+                String employee = parts[NAME_INDEX];
+                int hours = Integer.parseInt(parts[HOURS_INDEX]);
+                int rate = Integer.parseInt(parts[RATE_INDEX]);
 
                 if (name.equals(employee)
                         && !date.isBefore(from)
